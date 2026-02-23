@@ -1,0 +1,9 @@
+/vendor/
+/composer.lock
+/.phpunit.cache
+/examples/*.pdf
+*.log
+.env
+.idea/
+.vscode/
+/docs/

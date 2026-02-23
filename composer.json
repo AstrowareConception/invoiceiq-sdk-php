@@ -1,0 +1,34 @@
+{
+  "name": "invoiceiq/sdk-php",
+  "description": "SDK PHP pour l'API InvoiceIQ - Validation, transformation et génération de factures Factur-X",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["invoiceiq", "facturx", "invoice", "pdf", "api", "sdk"],
+  "authors": [
+    {
+      "name": "InvoiceIQ Team"
+    }
+  ],
+  "require": {
+    "php": "^8.1",
+    "ext-json": "*",
+    "guzzlehttp/guzzle": "^7.5"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.0",
+    "mockery/mockery": "^1.5"
+  },
+  "autoload": {
+    "psr-4": {
+      "InvoiceIQ\\SDK\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "InvoiceIQ\\SDK\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit"
+  }
+}
