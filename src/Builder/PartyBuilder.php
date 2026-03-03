@@ -16,6 +16,11 @@ class PartyBuilder
     private ?Address $address = null;
     private ?string $email = null;
 
+    private ?string $addressLine1 = null;
+    private ?string $addressLine2 = null;
+    private ?string $postCode = null;
+    private ?string $city = null;
+
     public static function create(): self
     {
         return new self();
@@ -59,6 +64,10 @@ class PartyBuilder
         ?string $countryCode = null
     ): self {
         $this->address = new Address($line1, $line2, $postCode, $city, $countryCode);
+        $this->addressLine1 = $line1;
+        $this->addressLine2 = $line2;
+        $this->postCode = $postCode;
+        $this->city = $city;
         return $this;
     }
 
@@ -81,6 +90,10 @@ class PartyBuilder
             vatId: $this->vatId,
             address: $this->address,
             email: $this->email,
+            addressLine1: $this->addressLine1,
+            addressLine2: $this->addressLine2,
+            postCode: $this->postCode,
+            city: $this->city,
         );
     }
 }

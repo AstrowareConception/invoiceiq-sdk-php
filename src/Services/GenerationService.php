@@ -23,7 +23,18 @@ class GenerationService
      */
     public function generate(Invoice|array $invoice, array $options = []): JobResponse
     {
-        $payload = is_array($invoice) ? $invoice : $invoice->toArray();
+        if ($invoice instanceof Invoice) {
+            // Pour la génération, l'API attend des champs d'adresse à plat (PartyDetailDto)
+            $invoice->seller->flattenAddress();
+            $invoice->buyer->flattenAddress();
+            $payload = $invoice->toArray();
+            
+            // Supprimer l'objet 'address' s'il est présent pour éviter les conflits avec les champs à plat
+            unset($payload['seller']['address']);
+            unset($payload['buyer']['address']);
+        } else {
+            $payload = $invoice;
+        }
 
         $headers = [];
         if (isset($options['idempotencyKey'])) {

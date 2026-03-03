@@ -24,7 +24,11 @@ class InvoiceBuilder
     private ?Party $buyer = null;
     private array $lines = [];
     private array $taxes = [];
+    private array $taxSummaries = [];
     private ?string $purchaseOrderReference = null;
+    private ?string $templateId = null;
+    private ?string $notes = null;
+    private ?PaymentMeans $paymentMeans = null;
     private ?RenderingOptions $rendering = null;
 
     public function __construct()
@@ -106,9 +110,41 @@ class InvoiceBuilder
         return $this;
     }
 
+    public function addTaxSummary(TaxSummary $taxSummary): self
+    {
+        $this->taxSummaries[] = $taxSummary;
+        return $this;
+    }
+
+    public function addTaxSummaries(array $taxSummaries): self
+    {
+        foreach ($taxSummaries as $taxSummary) {
+            $this->addTaxSummary($taxSummary);
+        }
+        return $this;
+    }
+
     public function setPurchaseOrderReference(string $reference): self
     {
         $this->purchaseOrderReference = $reference;
+        return $this;
+    }
+
+    public function setTemplateId(string $templateId): self
+    {
+        $this->templateId = $templateId;
+        return $this;
+    }
+
+    public function setNotes(string $notes): self
+    {
+        $this->notes = $notes;
+        return $this;
+    }
+
+    public function setPaymentMeans(PaymentMeans $paymentMeans): self
+    {
+        $this->paymentMeans = $paymentMeans;
         return $this;
     }
 
@@ -195,10 +231,14 @@ class InvoiceBuilder
             taxTotalAmount: $totalTVA,
             totalTaxInclusiveAmount: $totalTTC,
             taxes: $this->taxes,
+            taxSummaries: $this->taxSummaries,
             currency: $this->currency,
             typeCode: $this->typeCode,
             dueDate: $this->dueDate,
             purchaseOrderReference: $this->purchaseOrderReference,
+            templateId: $this->templateId,
+            notes: $this->notes,
+            paymentMeans: $this->paymentMeans,
             rendering: $this->rendering,
         );
     }
